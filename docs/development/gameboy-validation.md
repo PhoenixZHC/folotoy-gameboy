@@ -2,6 +2,32 @@
 
 # Game Boy Port Validation
 
+## Accepted orientation delivery (2026-10-19)
+
+After COM13 received the fourteen-game image below, the user reported this iteration passed testing and requested packaging, documentation/knowledge-base updates and repository synchronization. The exact tested image is now archived with ten matching companion files in `artifacts/releases/GameBoy-1.9-orientation-14games/`; full SHA-256 remains `3adbf6c3145da2c5d46d285567dae8e6d675e2d5048f599b0144766832a300f7`. Build: PASS. Host tests: PASS, 43 groups, 0 failures. Device tests: PASS within write/startup and user-exercised iteration scope. No itemized model/firmware, universal game compatibility, endurance or instrumented performance result was supplied. No rebuild or additional flash was needed. See [complete handoff](release/gameboy-orientation-delivery.md); pending-user-feedback statements below retain their historical context.
+
+## COM13 fourteen-game installation correction (2026-10-19)
+
+The user clarified that a fresh installation must include the existing fourteen preinstalled games. The preceding clean-image installation was an interpretation error and has been replaced by `build/fc-sync-validation/FoloToy-GameBoy-orientation-14games-full.bin`, 8,388,608 bytes, SHA-256 `3adbf6c3145da2c5d46d285567dae8e6d675e2d5048f599b0144766832a300f7`. The current orientation/Android-mode application and matching ELF are unchanged. All fourteen game names and hashes, and the entire ROM partition, match the archived 1.9 fourteen-game image. All bytes outside the ROM partition match the verified current clean image. Packaging/layout and write hash checks passed; the complete image was written to COM13 at 0x0 without a separate erase-all command.
+
+A subsequent 35-second startup observation confirmed version 1.9 and matching ELF prefix `06da8b194`, with no panic/abort/watchdog/assertion/backtrace markers. COM13 was released. Device PASS remains limited to writing and startup, not visual/game/controller acceptance. No source rebuild was needed; prior build/43 host-group results remain applicable. Local manifest, checksum, `flash-COM13-preloaded.log`, `startup-COM13-preloaded.log` and `device-COM13-preloaded.json` retain the evidence. The clean-install entry below is historical; the device now contains the fourteen-game image.
+
+## COM13 clean installation (2026-10-19)
+
+After explicit approval for a fresh installation on COM13, the verified 8 MiB clean image from `build/fc-sync-validation/FoloToy-GameBoy-8MB-clean.bin` was written at 0x0. Image SHA-256: `80a08a399d9e2a55ba56140c24c10541f8597eee5044ca72a67ec62f58b8798e`. Esptool 4.12.0 identified ESP32-C3 revision 1.1 with 8 MB Flash, wrote all 8,388,608 bytes and verified the write hash. This replaced firmware, games, saves, settings and pairing data. The clean image includes no games; upload them through Game management. No separate erase-all command or rebuild was performed.
+
+Device tests: PASS for writing and startup identity only. A 35-second post-reset observation confirmed version 1.9, ELF prefix `06da8b194` matching the verified ELF, display/button initialization and BLE scanning. No panic, abort, watchdog, assertion or backtrace markers were found. First boot regenerated RF calibration after the clean NVS install. The monitor closed and released COM13. Local evidence: `flash-COM13-clean.log`, `startup-COM13-clean.log` and `device-COM13-clean.json` in the same build directory. Build and 43 host groups retain the results below. Visual orientation, gameplay/audio, default persistence and Android-mode controller acceptance still require user testing; this flash does not establish those results. The earlier NOT RUN entry below describes the pre-flash handoff.
+
+## FC orientation and BLE initialization sync (2026-10-19)
+
+Development changes are described in [game orientation and Android-mode controllers](gameboy-orientation.md). The version label remains 1.9; the older 1.9 device acceptance below does not cover these changes.
+
+Build: PASS, ESP-IDF 5.5.3, isolated defaults at `build/fc-sync-validation`, `GB_SIM_TEST=OFF`. Application size is 2,534,672 / 3,145,728 bytes. App/partition/merged-image verification and clean 8 MiB packaging passed. Host tests: PASS, 43 groups, 0 failures: 36 focused groups, the added production display test, and six baseline groups; the pixel group was rerun after row optimization and unchanged results reused. Repository checks, actionlint 1.7.12 and diff whitespace checks passed. The Bash gate was NOT RUN on Windows; its checks were executed through native commands. The shared gate now includes all three new Python groups.
+
+Artifacts remain in `build/fc-sync-validation/` with matching BIN, ELF, MAP, bootloader, partition table, flash arguments and `fc-sync-identity.json`. Application SHA-256: `172cb244dfe43d83a6d80acaf7339f41fb44831066bf7d156c6eda6fa7eae5fd`. ELF SHA-256: `06da8b194bf6f17d8ad62c9ea494832068e21369f8f0986bc71223441568d1be`. Clean 8 MiB image SHA-256: `80a08a399d9e2a55ba56140c24c10541f8597eee5044ca72a67ec62f58b8798e`. The clean image contains no games and overwrites data when flashed from 0x0; the app image is for 0x10000 with a confirmed compatible layout.
+
+Evidence: `build/host-regression-j40tx80e/results.json`, `build/fc-sync-extra/results.json`, `build/fc-sync-final-build.log`, and the focused pixel/display executions. Device tests: NOT RUN. Read-only serial enumeration found an Espressif USB candidate on COM13; no port was opened or flashed. Unverified: visual direction and edges, six-row Pause display, pause/resume and screen-off recovery, default persistence after reboot, horizontal speed/audio, Android-mode pairing/buttons/reconnect and keyboard/remote regression. FC acceptance does not substitute for these checks. No commits, pushes or publication were performed.
+
 
 ## Version 1.9 remote and menu acceptance (2026-10-14)
 

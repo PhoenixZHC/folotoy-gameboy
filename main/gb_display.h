@@ -11,6 +11,7 @@ esp_err_t gb_display_init(void);
 esp_err_t gb_display_screen_on(bool on);
 esp_err_t gb_display_boot_frame(const uint8_t *frame);
 esp_err_t gb_display_clear(uint16_t rgb565);
+esp_err_t gb_display_set_orientation(uint8_t orientation);
 esp_err_t gb_display_frame(const uint8_t *packed_frame, bool enlarged);
 esp_err_t gb_display_color_frame(const uint8_t *indices,
                                  const uint8_t *bg_palette, const uint8_t *obj_palette);
@@ -22,7 +23,7 @@ esp_err_t gb_display_lines(const char *const *lines, size_t count);
 esp_err_t gb_display_game_hint(const char *text);
 esp_err_t gb_display_footer(const char *text, uint32_t scroll_px);
 
-#define GB_UI_MAX_ITEMS 5
+#define GB_UI_MAX_ITEMS 6
 typedef struct {
     const char *title;
     const char *hint;

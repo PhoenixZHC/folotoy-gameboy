@@ -2,6 +2,12 @@
 
 # Game Boy 固件镜像与 GitHub 提交
 
+最新本地验收交付（2026-10-19）：[带十四游戏的方向更新](gameboy-orientation-delivery.zh_CN.md)。完整 8 MiB BIN 及十份匹配文件归档于 `artifacts/releases/GameBoy-1.9-orientation-14games/`。COM13 运行同一镜像，用户反馈本轮测试通过。完整 SHA-256：`3adbf6c3145da2c5d46d285567dae8e6d675e2d5048f599b0144766832a300f7`。归档没有重新构建或再次烧录，下方待验收为此前交付时点。
+
+## 带十四款游戏的方向更新（2026-10-19）
+
+COM13 当前运行本次横屏／安卓模式更新及原十四款预装游戏。本地镜像 `build/fc-sync-validation/FoloToy-GameBoy-orientation-14games-full.bin`，8 MiB，SHA-256：`3adbf6c3145da2c5d46d285567dae8e6d675e2d5048f599b0144766832a300f7`；相邻 manifest／校验侧车记录当前应用、ELF 和游戏身份。应用及 ELF 与已验证开发构建一致，十四款游戏及完整 ROM 分区与历史 1.9 包一致。完整写入已覆盖数据，写入哈希及 35 秒启动身份检查通过，COM13 已释放；画面／手柄／游戏验收待反馈。本次已更正此前无游戏清洁安装，见[验证记录](../gameboy-validation.zh_CN.md)。版本标记仍为 1.9，须按哈希区分构建。下方 2026-10-14 包为历史版本，不含本次方向／CCC 更新。
+
 
 ## 当前 1.9 十四游戏镜像（2026-10-14）
 

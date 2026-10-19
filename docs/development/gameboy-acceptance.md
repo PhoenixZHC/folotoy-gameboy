@@ -2,6 +2,8 @@
 
 # Game Boy baseline acceptance
 
+Current acceptance (2026-10-19): COM13 has the three-orientation/Android-mode update with fourteen games, and the user reported this iteration passed testing. Exact artifact identities and acceptance limits are in [current delivery](release/gameboy-orientation-delivery.md). The dated baselines below remain historical; they do not identify the current device/build. No universal compatibility or endurance claim is added.
+
 
 ## Version 1.9 remote and menu acceptance (2026-10-14)
 

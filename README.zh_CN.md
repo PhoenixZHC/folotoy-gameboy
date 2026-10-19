@@ -2,6 +2,14 @@
 
 # FoloToy AI Passport Game Boy 模拟器
 
+## FC 功能同步（2026-10-19，十四游戏验收版）
+
+COM13 当前运行本次更新及原十四款预装游戏，用户反馈本轮“测试通过”。已核验的 8 MiB 完整 BIN 及匹配产物保留在本地，见[验收交付](docs/development/release/gameboy-orientation-delivery.zh_CN.md)。不外推全部游戏／手柄或耐久验收，下方 COM14 记录属于历史时点。
+
+游戏画面新增竖屏、横屏、横屏翻转；菜单及启动动画保持竖屏。暂停第六项切换当前游戏方向，设置第四项保存后续游戏的默认方向。横屏完整保留原画面，物理尺寸 240×266，不绘制底部提示。覆盖现有黑白和彩色渲染路径。
+
+同时移植 FC 的 BTstack CCC 发现修复，改善兼容安卓模式手柄的 BLE HID 初始化。Xbox 模式无法识别时可尝试 BLE 安卓模式；“安卓模式”名称不等于兼容，ESP32-C3 仍要求 BLE。FC 实测不代表本次 Game Boy 构建已验收。版本标记仍为 1.9，旧 1.9 包不含本次改动。见[行为和边界](docs/development/gameboy-orientation.zh_CN.md)及[验证记录](docs/development/gameboy-validation.zh_CN.md)。
+
 
 ## 小米遥控器与菜单更新（2026-10-14）
 

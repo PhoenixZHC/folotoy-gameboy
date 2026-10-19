@@ -1,4 +1,5 @@
 build/
+.work/
 artifacts/baselines/
 artifacts/releases/
 sdkconfig

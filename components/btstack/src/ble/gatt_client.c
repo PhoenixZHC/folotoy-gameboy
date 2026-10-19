@@ -2143,8 +2143,12 @@ static void gatt_client_handle_att_response(gatt_client_t * gatt_client, uint8_t
                         offset += pair_size;
                     }
                 }
+                // Keep the scheduled write even when CCC is not the final descriptor.
+                if (gatt_client->state == P_W2_WRITE_CLIENT_CHARACTERISTIC_CONFIGURATION){
+                    break;
+                }
                 if (is_query_done(gatt_client, last_descriptor_handle)){
-
+                    gatt_client_handle_transaction_complete(gatt_client, ATT_ERROR_ATTRIBUTE_NOT_FOUND);
                 } else {
                     // next
                     gatt_client->start_group_handle = last_descriptor_handle + 1;

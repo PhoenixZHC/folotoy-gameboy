@@ -2,6 +2,32 @@
 
 # Game Boy 移植验证记录
 
+## 方向更新验收交付（2026-10-19）
+
+COM13 安装下文十四游戏包后，用户反馈本轮测试通过，并要求打包、更新文档／知识库及同步仓库。实测镜像与十份匹配配套文件现已归档到 `artifacts/releases/GameBoy-1.9-orientation-14games/`，完整 SHA-256 仍为 `3adbf6c3145da2c5d46d285567dae8e6d675e2d5048f599b0144766832a300f7`。Build：PASS；Host tests：PASS，43 组、0 失败；Device tests：PASS，限于写入／启动及用户本轮实际操作。用户未提供逐项型号／固件、全部游戏兼容、耐久或仪器性能结果。未重新构建或再次烧录。见[完整交付](release/gameboy-orientation-delivery.zh_CN.md)，下方待反馈表述保留其历史时点。
+
+## COM13 十四游戏安装更正（2026-10-19）
+
+用户澄清“全新安装”应包含原有十四款预装游戏。此前写入清洁镜像属于理解错误，现已替换为 `build/fc-sync-validation/FoloToy-GameBoy-orientation-14games-full.bin`，8,388,608 字节，SHA-256：`3adbf6c3145da2c5d46d285567dae8e6d675e2d5048f599b0144766832a300f7`。本次横屏／安卓模式应用及匹配 ELF 未变。十四款游戏名称、哈希及整个 ROM 分区与归档的 1.9 十四游戏包一致，ROM 分区以外所有字节与本次已验证清洁镜像一致。打包／分区与写入哈希校验通过，完整镜像已从 0x0 写入 COM13，未另行执行 erase-all。
+
+随后观察启动 35 秒，确认版本 1.9、ELF 前缀 `06da8b194` 匹配，未见 panic／abort／watchdog／断言／回溯标记，COM13 已释放。设备通过范围仍限于写入与启动，不代替画面／游戏／手柄验收。无需重新编译，沿用此前构建及 43 组主机有效结果。本地 manifest、校验侧车、`flash-COM13-preloaded.log`、`startup-COM13-preloaded.log` 和 `device-COM13-preloaded.json` 保留证据。下方清洁安装为历史时点，设备当前已安装十四游戏包。
+
+## COM13 全新安装（2026-10-19）
+
+用户明确批准 COM13 全新安装后，将已验证的 `build/fc-sync-validation/FoloToy-GameBoy-8MB-clean.bin` 从 0x0 写入。8 MiB 镜像 SHA-256：`80a08a399d9e2a55ba56140c24c10541f8597eee5044ca72a67ec62f58b8798e`。Esptool 4.12.0 确认 ESP32-C3 revision 1.1、8 MB Flash，完整写入 8,388,608 字节并通过写入哈希校验。原固件、游戏、存档、设置和配对数据已覆盖。清洁镜像不含游戏，需通过游戏管理上传。未另行执行 erase-all，未重新构建。
+
+Device tests：PASS，仅限写入及启动身份。重启后观察 35 秒，确认版本 1.9、ELF 前缀 `06da8b194` 与已验证 ELF 匹配，显示／按键初始化和 BLE 扫描已启动。未见 panic、abort、watchdog、断言或回溯标记。清洁安装清空 NVS 后，首次启动重新生成 RF 校准数据。监控已关闭，COM13 已释放。同一构建目录保留本地证据 `flash-COM13-clean.log`、`startup-COM13-clean.log` 和 `device-COM13-clean.json`。构建及 43 组主机检查沿用下文有效结果。视觉方向、游戏／声音、默认方向保存及安卓模式手柄仍待用户实测，不由烧录成功替代。下方 NOT RUN 为烧录前交付时点。
+
+## FC 游戏方向及 BLE 初始化同步（2026-10-19）
+
+开发改动见[游戏方向与安卓模式手柄](gameboy-orientation.zh_CN.md)。版本标记仍为 1.9，下文旧 1.9 设备验收不覆盖本次更新。
+
+Build：PASS，ESP-IDF 5.5.3，使用 `build/fc-sync-validation` 中从默认配置生成的隔离配置，`GB_SIM_TEST=OFF`。应用 2,534,672 / 3,145,728 字节。应用／分区／合并镜像校验及 8 MiB 清洁包生成通过。Host tests：PASS，43 组、0 失败：首轮 36 组专项、新增生产显示测试及六组基线检查；行渲染优化后重跑像素组，其余未变化结果复用。仓库检查、actionlint 1.7.12 和差异空白检查通过。Windows 下未运行 Bash 门禁入口，以原生命令执行其检查；共享门禁已纳入三个新增 Python 检查组。
+
+产物位于 `build/fc-sync-validation/`，保留同次构建 BIN、ELF、MAP、引导、分区表、烧录参数及 `fc-sync-identity.json`。应用 SHA-256：`172cb244dfe43d83a6d80acaf7339f41fb44831066bf7d156c6eda6fa7eae5fd`；ELF SHA-256：`06da8b194bf6f17d8ad62c9ea494832068e21369f8f0986bc71223441568d1be`；8 MiB 清洁镜像 SHA-256：`80a08a399d9e2a55ba56140c24c10541f8597eee5044ca72a67ec62f58b8798e`。清洁镜像不含游戏，从 0x0 写入会覆盖数据；应用镜像用于 0x10000，前提是已确认分区兼容。
+
+证据：`build/host-regression-j40tx80e/results.json`、`build/fc-sync-extra/results.json`、`build/fc-sync-final-build.log` 和专项像素／显示执行。Device tests：NOT RUN。只读串口枚举发现 COM13 为乐鑫 USB 候选，未打开或烧录端口。Unverified：视觉方向和边缘、暂停六行显示、暂停／恢复与息屏恢复、重启默认保存、横屏速度／声音、安卓模式配对／按键／回连以及键盘／遥控器回归。FC 验收不能替代这些检查。本轮未提交、推送或发布。
+
 
 ## 1.9 遥控器与菜单验收（2026-10-14）
 

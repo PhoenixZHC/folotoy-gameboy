@@ -2,6 +2,10 @@
 
 # Controller support and live test
 
+## Current orientation and Android-mode update (2026-10-19)
+
+The current COM13 fourteen-game build includes the FC CCC discovery fix for compatible BLE HID Android modes. If Xbox mode is not recognized, try BLE Android mode; Bluetooth Classic remains unsupported. The user reported this iteration passed testing, without enumerating controller model/firmware or endurance coverage. Use [current delivery](release/gameboy-orientation-delivery.md) for the exact BIN/app/ELF hashes and [orientation instructions](gameboy-orientation.md) for Pause/Settings. The older COM14 and 40-group results below are historical; the current host total is 43 groups, 0 failures.
+
 
 ## Xiaomi remote and menu update (2026-10-14)
 

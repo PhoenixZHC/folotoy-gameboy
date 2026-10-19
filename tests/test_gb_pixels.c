@@ -45,5 +45,51 @@ int main(void) {
     assert(gb_pixels_strip_changed(frame, previous, 200, 16, true));
     assert(!gb_pixels_strip_changed(frame, previous, 0, 20, true));
     assert(gb_pixels_strip_changed(frame, previous, 143, 1, false));
+    uint8_t indices[GB_WIDTH * GB_HEIGHT];
+    uint16_t colors[65];
+    for (int i = 0; i < 65; i++) colors[i] = (uint16_t)(i * 503);
+    for (int y = 0; y < GB_HEIGHT; y++) for (int x = 0; x < GB_WIDTH; x++) {
+        int offset = y * (GB_WIDTH / 4) + x / 4;
+        int shift = (x % 4) * 2;
+        uint8_t shade = (uint8_t)((x * 7 + y * 3) & 3);
+        frame[offset] = (frame[offset] & ~(3 << shift)) | (shade << shift);
+        indices[y * GB_WIDTH + x] = (uint8_t)((x * 7 + y * 3) % 67);
+    }
+    for (int orientation = 0; orientation < GB_VIDEO_COUNT; orientation++) {
+        for (int enlarged = 0; enlarged < 2; enlarged++) {
+            int width = gb_video_width(enlarged, orientation);
+            int height = gb_video_height(enlarged, orientation);
+            assert(width <= 240 && height <= 320);
+            bool seen[GB_WIDTH * GB_HEIGHT] = {false};
+            for (int y = 0; y < height; y++) {
+                scaled[0] = 0x1234; scaled[width + 1] = 0xabcd;
+                gb_pixels_rotated_row(frame, y, enlarged, orientation, scaled + 1);
+                for (int x = 0; x < width; x++) {
+                    int sx, sy;
+                    gb_video_source(x, y, enlarged, orientation, &sx, &sy);
+                    int expected_x = orientation ? y * GB_WIDTH / height : x * GB_WIDTH / width;
+                    int expected_y = orientation ? x * GB_HEIGHT / width : y * GB_HEIGHT / height;
+                    if (orientation == GB_VIDEO_LANDSCAPE) expected_y = GB_HEIGHT - 1 - expected_y;
+                    if (orientation == GB_VIDEO_LANDSCAPE_FLIPPED) expected_x = GB_WIDTH - 1 - expected_x;
+                    assert(sx == expected_x && sy == expected_y);
+                    assert(sx >= 0 && sx < GB_WIDTH && sy >= 0 && sy < GB_HEIGHT);
+                    seen[sy * GB_WIDTH + sx] = true;
+                    assert(scaled[x + 1] == __builtin_bswap16(gb_pixel_rgb565((sx * 7 + sy * 3) & 3)));
+                }
+                assert(scaled[0] == 0x1234 && scaled[width + 1] == 0xabcd);
+                if (enlarged) {
+                    gb_pixels_color_row(indices, colors, 64, y, orientation, scaled + 1);
+                    for (int x = 0; x < width; x++) {
+                        int sx, sy;
+                        gb_video_source(x, y, true, orientation, &sx, &sy);
+                        int index = (sx * 7 + sy * 3) % 67;
+                        assert(scaled[x + 1] == colors[index <= 64 ? index : 64]);
+                    }
+                    assert(scaled[0] == 0x1234 && scaled[width + 1] == 0xabcd);
+                }
+            }
+            for (int i = 0; i < GB_WIDTH * GB_HEIGHT; i++) assert(seen[i]);
+        }
+    }
     return 0;
 }

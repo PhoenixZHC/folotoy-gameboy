@@ -2,6 +2,12 @@
 
 # Game Boy firmware image and GitHub handoff
 
+Latest accepted local delivery (2026-10-19): [orientation update with fourteen games](gameboy-orientation-delivery.md). The complete 8 MiB BIN and ten matching files are archived in `artifacts/releases/GameBoy-1.9-orientation-14games/`. COM13 runs the same image; the user reported this iteration passed testing. Full SHA-256: `3adbf6c3145da2c5d46d285567dae8e6d675e2d5048f599b0144766832a300f7`. No new rebuild or flash was performed for archival. The pending acceptance statements below describe the earlier handoff.
+
+## Orientation update with fourteen games (2026-10-19)
+
+COM13 now runs the orientation/Android-mode update with the original fourteen preinstalled games. The locally retained image is `build/fc-sync-validation/FoloToy-GameBoy-orientation-14games-full.bin`, 8 MiB, SHA-256 `3adbf6c3145da2c5d46d285567dae8e6d675e2d5048f599b0144766832a300f7`; its adjacent manifest/checksum bind the current app/ELF and game identities. Application and ELF are unchanged from the validated development build. All fourteen games and the complete ROM partition match the historical 1.9 package. The full write replaced data; write hash and 35-second startup identity passed, and COM13 was released. Visual/controller/game acceptance is pending. This corrects the earlier empty clean installation; see [validation](../gameboy-validation.md). The version label remains 1.9, so identify the build by its hash. The 2026-10-14 package below is historical and lacks the orientation/CCC update.
+
 
 ## Current 1.9 fourteen-game image (2026-10-14)
 

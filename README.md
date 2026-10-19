@@ -2,6 +2,14 @@
 
 # Game Boy for FoloToy AI Passport
 
+## FC feature sync (2026-10-19, accepted fourteen-game build)
+
+COM13 now runs this update with the original fourteen preinstalled games. The user reported that this iteration passed testing. The verified complete 8 MiB BIN and matching artifacts are archived locally; see [accepted delivery](docs/development/release/gameboy-orientation-delivery.md). This does not establish all-game/controller or endurance coverage. Earlier COM14 records below are historical.
+
+Game pixels now support portrait, landscape and flipped landscape while menus and the launch animation remain portrait. Use the sixth Pause item for the current game, or the fourth Settings item to save the default for future launches. Landscape preserves the complete image at 240 by 266 physical pixels; the bottom hint is hidden. Both existing monochrome and color rendering paths are covered.
+
+The FC BTstack CCC discovery fix is also ported for BLE HID initialization, including compatible Android-mode controllers. If Xbox mode is not recognized, try BLE Android mode; Android naming alone does not establish compatibility and ESP32-C3 still requires BLE. FC device results do not validate this Game Boy build. The version label remains 1.9; old 1.9 packages lack these changes. See [behavior and limits](docs/development/gameboy-orientation.md) and [validation](docs/development/gameboy-validation.md).
+
 
 ## Xiaomi remote and menu update (2026-10-14)
 

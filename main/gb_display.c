@@ -28,6 +28,7 @@ static TaskHandle_t s_frame_task;
 static bool s_queued_enlarged;
 static esp_err_t s_frame_error = ESP_OK;
 static atomic_uint s_completed;
+static uint8_t s_orientation;
 
 static esp_err_t wait_frame_idle(void) {
     if (!s_frame_task) return ESP_OK;
@@ -147,22 +148,37 @@ esp_err_t gb_display_boot_frame(const uint8_t *frame) {
     return ESP_OK;
 }
 
+esp_err_t gb_display_set_orientation(uint8_t orientation) {
+    if (orientation >= GB_VIDEO_COUNT) return ESP_ERR_INVALID_ARG;
+    if (!s_ready) return ESP_ERR_INVALID_STATE;
+    esp_err_t e = wait_frame_idle();
+    if (e == ESP_OK) {
+        s_orientation = orientation;
+        s_previous_valid = false;
+    }
+    return e;
+}
+
 esp_err_t gb_display_frame(const uint8_t *frame, bool enlarged) {
     if (!s_ready || !frame) return ESP_ERR_INVALID_ARG;
-    const int width = enlarged ? 240 : GB_WIDTH;
-    const int height = enlarged ? 216 : GB_HEIGHT;
+    const int width = gb_video_width(enlarged, s_orientation);
+    const int height = gb_video_height(enlarged, s_orientation);
     const int x0 = (BSP_LCD_W - width) / 2;
     const int y0 = (BSP_LCD_H - height) / 2;
+    if (s_orientation && s_previous_valid && s_previous_enlarged == enlarged &&
+        memcmp(frame, s_previous_frame, GB_FRAME_BYTES) == 0) return ESP_OK;
     for (int row = 0; row < height; row += STRIP_ROWS) {
         int count = height - row;
         if (count > STRIP_ROWS) count = STRIP_ROWS;
-        if (s_previous_valid && s_previous_enlarged == enlarged &&
+        if (!s_orientation && s_previous_valid && s_previous_enlarged == enlarged &&
             !gb_pixels_strip_changed(frame, s_previous_frame, row, count, enlarged)) continue;
         int previous_sy = -1;
         for (int dy = 0; dy < count; dy++) {
             int sy = gb_pixel_source_y(row + dy, enlarged);
             uint16_t *out = s_strip + dy * width;
-            if (enlarged) {
+            if (s_orientation) {
+                gb_pixels_rotated_row(frame, row + dy, enlarged, s_orientation, out);
+            } else if (enlarged) {
                 if (sy == previous_sy) memcpy(out, out - width, width * sizeof(uint16_t));
                 else gb_pixels_expand_row_3_2(frame + sy * (GB_WIDTH / 4), out);
             } else {
@@ -211,19 +227,16 @@ esp_err_t gb_display_color_frame(const uint8_t *indices,
         uint16_t rgb565 = (r << 11) | (((g << 1) | (g >> 4)) << 5) | b;
         colors[i] = __builtin_bswap16(rgb565);
     }
-    for (int row = 0; row < 216; row += STRIP_ROWS) {
-        int rows = 216 - row;
+    const int height = gb_video_height(true, s_orientation);
+    for (int row = 0; row < height; row += STRIP_ROWS) {
+        int rows = height - row;
         if (rows > STRIP_ROWS) rows = STRIP_ROWS;
         for (int dy = 0; dy < rows; dy++) {
-            int sy = (row + dy) * 2 / 3;
             uint16_t *out = s_strip + dy * 240;
-            const uint8_t *src = indices + sy * GB_WIDTH;
-            for (int x = 0; x < 240; x++) {
-                uint8_t index = src[x * 2 / 3];
-                out[x] = colors[index <= GB_PORT_COLOR_BLANK ? index : GB_PORT_COLOR_BLANK];
-            }
+            gb_pixels_color_row(indices, colors, GB_PORT_COLOR_BLANK,
+                                 row + dy, s_orientation, out);
         }
-        esp_err_t e = send_strip(0, 52 + row, 240, rows);
+        esp_err_t e = send_strip(0, (BSP_LCD_H - height) / 2 + row, 240, rows);
         if (e != ESP_OK) return e;
     }
     atomic_fetch_add(&s_completed, 1);
@@ -493,18 +506,21 @@ esp_err_t gb_display_ui(const gb_ui_model_t *model) {
             ui_text(row, rows, 180, 24, 239, level, ink);
         } else ui_text(row, rows, 209, 24, 239, "?", ink);
         for (size_t i = 0; i < model->count; i++) {
-            int y = 54 + (int)i * 42;
+            int spacing = model->count > 5 ? 34 : 42;
+            int height = spacing - 5;
+            int y = 54 + (int)i * spacing;
             bool active = !model->compact && i == model->selected;
-            ui_fill(row, rows, 10, y, 220, 37, active ? ink : mid);
-            ui_frame(row, rows, 10, y, 220, 37, 2, active ? ink : shade);
+            ui_fill(row, rows, 10, y, 220, height, active ? ink : mid);
+            ui_frame(row, rows, 10, y, 220, height, 2, active ? ink : shade);
             if (model->compact) {
                 ui_fill(row, rows, 16, y + 15, 7, 7, ink);
                 ui_text_region(row, rows, 29, y + 10, 29, 224,
                                model->items[i], ink);
             } else {
-                ui_fill(row, rows, 17, y + 8, 20, 20, active ? paper : shade);
-                ui_text(row, rows, 21, y + 10, 36, active ? ">" : "-", active ? ink : paper);
-                ui_text(row, rows, 45, y + 10, 224, model->items[i], active ? paper : ink);
+                int inset = (height - 20) / 2;
+                ui_fill(row, rows, 17, y + inset, 20, 20, active ? paper : shade);
+                ui_text(row, rows, 21, y + inset + 2, 36, active ? ">" : "-", active ? ink : paper);
+                ui_text(row, rows, 45, y + inset + 2, 224, model->items[i], active ? paper : ink);
             }
         }
         ui_fill(row, rows, 9, 264, 222, 21, mid);

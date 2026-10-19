@@ -103,7 +103,7 @@ def main():
                    '-Itests/keyboard_stubs', '-Icomponents/bluepad32/include', '-Icomponents/btstack/src',
                    'tests/test_bt_setup.c', '-o', str(executable)]
         run('bt_setup_' + target, [(command, ROOT), ([str(executable)], work)])
-    for name in ['ui_font', 'verify_firmware', 'package_gameboy_release', 'pack_roms', 'gameboy_layout', 'gb_web_delete', 'home_menu', 'menu_navigation']:
+    for name in ['ui_font', 'verify_firmware', 'package_gameboy_release', 'pack_roms', 'gameboy_layout', 'gb_web_delete', 'home_menu', 'menu_navigation', 'game_orientation', 'display_orientation', 'gatt_ccc_discovery']:
         run(name, [([sys.executable, '-B', str(ROOT / f'tests/test_{name}.py')], ROOT)])
     summary = {'passed': sum(item['passed'] for item in results),
                'failed': sum(not item['passed'] for item in results),

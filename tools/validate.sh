@@ -165,6 +165,9 @@ run_static_checks() {
     PYTHONDONTWRITEBYTECODE=1 python3 tests/test_gb_web_delete.py
     PYTHONDONTWRITEBYTECODE=1 python3 tests/test_home_menu.py
     PYTHONDONTWRITEBYTECODE=1 python3 tests/test_menu_navigation.py
+    PYTHONDONTWRITEBYTECODE=1 python3 tests/test_game_orientation.py
+    PYTHONDONTWRITEBYTECODE=1 python3 tests/test_display_orientation.py
+    PYTHONDONTWRITEBYTECODE=1 python3 tests/test_gatt_ccc_discovery.py
     PYTHONDONTWRITEBYTECODE=1 python3 tests/test_ui_font.py
     PYTHONDONTWRITEBYTECODE=1 python3 tests/test_deep_sleep_contract.py
     PYTHONDONTWRITEBYTECODE=1 python3 tests/test_check_repo.py

@@ -5,6 +5,8 @@
 FoloToy AI Passport 是一个开放式可穿戴 AI 硬件，本仓库是这款 AI 硬件的开发基线。它不只展示"板子能运行什么"，还把开发应用所需的**硬件事实、稳定接口、资源边界、参考实现和验收方法**放在同一仓库中。
 
 当前检出目录包含 [Game Boy 固件移植](../README.zh_CN.md)。下方硬件资料描述上游 AI Passport 基线；本目录的演示应用和分区布局已由模拟器固件替换。
+
+2026-10-19 更新从 FC 移植[三种游戏方向与 BLE 安卓模式初始化修复](development/gameboy-orientation.zh_CN.md)。COM13 已安装十四游戏包，用户反馈本轮测试通过，见[验收交付及完整 BIN](development/release/gameboy-orientation-delivery.zh_CN.md)。版本标记仍为 1.9，通过哈希区分本次更新与旧包。
 GameBoy 1.8 十四游戏完整包已于 2026-10-12 烧录到 COM14，用户随后反馈“测试下来没问题”。本次确认限于用户实际操作范围，不外推为全部游戏、全部手柄或长期稳定性验收。
 
 预装游戏由 2 款扩充至 14 款，完整名单及本次输入／性能更新见[累计更新说明](development/release/gameboy-firmware.zh_CN.md)。仅应用升级不会安装预装游戏。

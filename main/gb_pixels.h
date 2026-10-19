@@ -7,6 +7,15 @@
 #define GB_HEIGHT 144
 #define GB_FRAME_BYTES (GB_WIDTH * GB_HEIGHT / 4)
 
+enum { GB_VIDEO_PORTRAIT, GB_VIDEO_LANDSCAPE, GB_VIDEO_LANDSCAPE_FLIPPED, GB_VIDEO_COUNT };
+int gb_video_width(bool enlarged, uint8_t orientation);
+int gb_video_height(bool enlarged, uint8_t orientation);
+void gb_video_source(int x, int y, bool enlarged, uint8_t orientation, int *sx, int *sy);
+void gb_pixels_rotated_row(const uint8_t *frame, int y, bool enlarged,
+                           uint8_t orientation, uint16_t *wire);
+void gb_pixels_color_row(const uint8_t *indices, const uint16_t *colors,
+                         uint8_t blank, int y, uint8_t orientation, uint16_t *wire);
+
 // Shared monochrome Game Boy LCD palette, encoded as RGB565.
 #define GB_LCD_LIGHT 0x9DC2
 #define GB_LCD_MID   0x8D42
