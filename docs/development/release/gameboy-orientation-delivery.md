@@ -2,6 +2,8 @@
 
 # Game Boy orientation update: accepted fourteen-game delivery
 
+Historical accepted build: this page binds the 1.9 orientation image installed on COM13. The source/package version was subsequently incremented to 1.10 without changing functional source or games; see [1.10 usage](gameboy-1.10-form.md) and [current firmware](gameboy-firmware.md). Version 1.10 has not been flashed or newly accepted on device.
+
 On 2026-10-19 the user reported that testing passed after COM13 was fully
 installed with the orientation/Android-mode update and fourteen preinstalled
 games. This accepts the exercised iteration. No itemized test matrix, controller

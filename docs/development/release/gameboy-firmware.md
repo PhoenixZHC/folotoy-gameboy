@@ -2,6 +2,12 @@
 
 # Game Boy firmware image and GitHub handoff
 
+## Current version 1.10 package (2026-10-19)
+
+At the user's request, `PROJECT_VER` is incremented from 1.9 to 1.10. Functional source, partition layout and fourteen games are unchanged from the accepted orientation build. The new complete image is `artifacts/releases/GameBoy-1.10-14games/FoloToy-GameBoy-1.10-14games-full.bin`, 8,388,608 bytes. Full SHA-256: `423d6f6dd76484c269bab3d1ff1d175d9f1de86bb512847a13147d24aa9b9ead`; app SHA-256: `0132e2be822209c9a55a3ef6809ff8c4c985363662b581e12fa24da3619f243d`; matching ELF SHA-256: `9c09b48fd583d95821cc903fc4f23d9c64b9cf639777201d108f89f4d80b8bc3`.
+
+ESP-IDF 5.5.3 build, embedded version 1.10, ELF identity, merged/clean/full images, partition bounds, ten archived file hashes and the unchanged fourteen-game ROM partition were verified. The adjacent manifest/checksum retain the exact identity and matching app/ELF/MAP/bootloader/table/saves/flash arguments. Related packaging/layout checks passed (17 tests); the 43 host groups retain valid functional results. Version 1.10 Device tests: NOT RUN. COM13 still runs the user-tested 1.9 orientation build; no additional flash was performed. Old packages remain. Full installation at 0x0 replaces all data; a compatible app-only update is at 0x10000 after separate flash approval. See [1.10 instructions](gameboy-1.10-form.md).
+
 Latest accepted local delivery (2026-10-19): [orientation update with fourteen games](gameboy-orientation-delivery.md). The complete 8 MiB BIN and ten matching files are archived in `artifacts/releases/GameBoy-1.9-orientation-14games/`. COM13 runs the same image; the user reported this iteration passed testing. Full SHA-256: `3adbf6c3145da2c5d46d285567dae8e6d675e2d5048f599b0144766832a300f7`. No new rebuild or flash was performed for archival. The pending acceptance statements below describe the earlier handoff.
 
 ## Orientation update with fourteen games (2026-10-19)

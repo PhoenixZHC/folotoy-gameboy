@@ -2,6 +2,12 @@
 
 # Game Boy 固件镜像与 GitHub 提交
 
+## 当前 1.10 完整包（2026-10-19）
+
+按用户要求将 `PROJECT_VER` 从 1.9 加一至 1.10。功能源码、分区和十四款游戏与已验收方向版一致。新版完整镜像：`artifacts/releases/GameBoy-1.10-14games/FoloToy-GameBoy-1.10-14games-full.bin`，8,388,608 字节。完整 SHA-256：`423d6f6dd76484c269bab3d1ff1d175d9f1de86bb512847a13147d24aa9b9ead`；应用 SHA-256：`0132e2be822209c9a55a3ef6809ff8c4c985363662b581e12fa24da3619f243d`；匹配 ELF SHA-256：`9c09b48fd583d95821cc903fc4f23d9c64b9cf639777201d108f89f4d80b8bc3`。
+
+ESP-IDF 5.5.3 构建、应用内版本 1.10、ELF 身份、合并／清洁／完整镜像、分区边界、十份归档文件及不变的十四游戏 ROM 分区均已核验。相邻 manifest／校验侧车记录准确身份，保留匹配应用／ELF／MAP／引导／分区表／初始存档及烧录参数。相关打包／分区 17 项检查通过，43 组主机功能有效结果仍可复用。1.10 Device tests：NOT RUN，COM13 仍运行用户实测 1.9 方向版，本轮未再次烧录，旧包保留。完整安装从 0x0 覆盖全部数据；已有兼容分区可单独批准后仅从 0x10000 更新应用。见[1.10 说明](gameboy-1.10-form.zh_CN.md)。
+
 最新本地验收交付（2026-10-19）：[带十四游戏的方向更新](gameboy-orientation-delivery.zh_CN.md)。完整 8 MiB BIN 及十份匹配文件归档于 `artifacts/releases/GameBoy-1.9-orientation-14games/`。COM13 运行同一镜像，用户反馈本轮测试通过。完整 SHA-256：`3adbf6c3145da2c5d46d285567dae8e6d675e2d5048f599b0144766832a300f7`。归档没有重新构建或再次烧录，下方待验收为此前交付时点。
 
 ## 带十四款游戏的方向更新（2026-10-19）

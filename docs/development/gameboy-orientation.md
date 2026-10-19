@@ -2,6 +2,8 @@
 
 # Game orientation and Android-mode controllers
 
+Version follow-up: the source/package version is now 1.10; see [1.10 instructions](release/gameboy-1.10-form.md) and [current firmware](release/gameboy-firmware.md). The implementation and fourteen games are unchanged. The 1.9 label and acceptance below describe the tested predecessor; COM13 has not been updated to 1.10.
+
 The user reported this iteration passed testing on 2026-10-19 after the fourteen-game full installation on COM13. The complete local archive and acceptance limits are recorded in [accepted delivery](release/gameboy-orientation-delivery.md). No itemized controller/firmware or endurance matrix was supplied.
 
 This development update ports the applicable changes from local FC commit

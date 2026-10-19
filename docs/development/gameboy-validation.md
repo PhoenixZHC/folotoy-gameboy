@@ -2,6 +2,12 @@
 
 # Game Boy Port Validation
 
+## Version 1.10 increment (2026-10-19)
+
+Build: PASS, isolated ESP-IDF 5.5.3 build in `build/version-1.10/`, `GB_SIM_TEST=OFF`. The app descriptor was read directly and reports 1.10; its embedded ELF hash matches the archived ELF. App size remains 2,534,672 / 3,145,728 bytes. Merged, clean/full images and all ten archived files passed verification. Full image SHA-256: `423d6f6dd76484c269bab3d1ff1d175d9f1de86bb512847a13147d24aa9b9ead`. Packaging, image-verifier and layout tests passed (17 tests across three groups); unchanged valid results retain a total of 43 host groups. Functional source under main/components, configuration defaults, dependencies and partitions were compared with cf079f1 and are unchanged. Only PROJECT_VER and documentation change. The Windows Bash wrapper was not run; native checks were used.
+
+Device tests: NOT RUN for 1.10. COM13 remains on the accepted 1.9 orientation build; this version update did not flash or access the device. Unverified: startup/version display on device after a separately approved 1.10 flash, plus existing compatibility/endurance limits. The full fourteen-game package and matching artifacts are in `artifacts/releases/GameBoy-1.10-14games/`; old accepted files remain unchanged. See [1.10 identity and installation](release/gameboy-firmware.md).
+
 ## Accepted orientation delivery (2026-10-19)
 
 After COM13 received the fourteen-game image below, the user reported this iteration passed testing and requested packaging, documentation/knowledge-base updates and repository synchronization. The exact tested image is now archived with ten matching companion files in `artifacts/releases/GameBoy-1.9-orientation-14games/`; full SHA-256 remains `3adbf6c3145da2c5d46d285567dae8e6d675e2d5048f599b0144766832a300f7`. Build: PASS. Host tests: PASS, 43 groups, 0 failures. Device tests: PASS within write/startup and user-exercised iteration scope. No itemized model/firmware, universal game compatibility, endurance or instrumented performance result was supplied. No rebuild or additional flash was needed. See [complete handoff](release/gameboy-orientation-delivery.md); pending-user-feedback statements below retain their historical context.

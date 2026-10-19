@@ -2,6 +2,12 @@
 
 # Game Boy 移植验证记录
 
+## 1.10 版本递增（2026-10-19）
+
+Build：PASS，ESP-IDF 5.5.3 隔离构建于 `build/version-1.10/`，`GB_SIM_TEST=OFF`。直接读取应用描述确认版本为 1.10，内嵌 ELF 哈希与归档 ELF 一致。应用仍为 2,534,672 / 3,145,728 字节。合并、清洁／完整镜像及十份归档文件核验通过，完整镜像 SHA-256：`423d6f6dd76484c269bab3d1ff1d175d9f1de86bb512847a13147d24aa9b9ead`。打包、镜像校验及分区共三组 17 项检查通过；未变化有效结果复用后仍为 43 组主机。对比 cf079f1，main／components 功能源码、配置默认值、依赖和分区未变，仅修改 PROJECT_VER 和文档。Windows 未执行 Bash 门禁入口，使用原生命令。
+
+Device tests：1.10 NOT RUN，COM13 仍为已验收 1.9 方向版，此次版本更新未烧录或访问设备。Unverified：另行批准写入 1.10 后的启动及设备版本显示，以及既有兼容／耐久边界。新版十四游戏完整包及匹配产物位于 `artifacts/releases/GameBoy-1.10-14games/`，旧验收产物保持不变。见[1.10 身份与安装说明](release/gameboy-firmware.zh_CN.md)。
+
 ## 方向更新验收交付（2026-10-19）
 
 COM13 安装下文十四游戏包后，用户反馈本轮测试通过，并要求打包、更新文档／知识库及同步仓库。实测镜像与十份匹配配套文件现已归档到 `artifacts/releases/GameBoy-1.9-orientation-14games/`，完整 SHA-256 仍为 `3adbf6c3145da2c5d46d285567dae8e6d675e2d5048f599b0144766832a300f7`。Build：PASS；Host tests：PASS，43 组、0 失败；Device tests：PASS，限于写入／启动及用户本轮实际操作。用户未提供逐项型号／固件、全部游戏兼容、耐久或仪器性能结果。未重新构建或再次烧录。见[完整交付](release/gameboy-orientation-delivery.zh_CN.md)，下方待反馈表述保留其历史时点。

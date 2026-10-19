@@ -2,6 +2,10 @@
 
 # FoloToy AI Passport Game Boy 模拟器
 
+## 版本 1.10（2026-10-19）
+
+软件版本由 1.9 加一至 1.10，功能及十四款游戏与用户实测方向版一致，BIN／ELF 身份更新。见[1.10 使用与更新说明](docs/development/release/gameboy-1.10-form.zh_CN.md)及[当前完整包](docs/development/release/gameboy-firmware.zh_CN.md)。COM13 仍运行已验收 1.9 方向版，1.10 尚未烧录；下方保留此前交付历史。
+
 ## FC 功能同步（2026-10-19，十四游戏验收版）
 
 COM13 当前运行本次更新及原十四款预装游戏，用户反馈本轮“测试通过”。已核验的 8 MiB 完整 BIN 及匹配产物保留在本地，见[验收交付](docs/development/release/gameboy-orientation-delivery.zh_CN.md)。不外推全部游戏／手柄或耐久验收，下方 COM14 记录属于历史时点。
@@ -69,7 +73,7 @@ GameBoy 1.8 十四游戏完整包已于 2026-10-12 烧录到 COM14，用户随�
 
 ## 操作和限制
 
-设置页底部显示固件版本。当前版本为 **1.9**，唯一版本来源仍为根目录 `CMakeLists.txt` 的 `PROJECT_VER`，界面读取已编译应用描述信息。编号不等于公开 Release，也不代表新版本已完成实机验收。
+设置页底部显示固件版本。当前源码／交付包版本为 **1.10**，唯一版本来源仍为根目录 `CMakeLists.txt` 的 `PROJECT_VER`，界面读取已编译应用描述信息。编号不等于公开 Release，也不代表新版本已完成实机验收。
 
 新增良值 IINE L1241 **固件 27.02** 私有 BLE 支持（[PR #1](https://github.com/PhoenixZHC/folotoy-gameboy/pull/1)）。按住“配对键 + A”约 3 秒，选择 **IINE GAMEPAD**；方向键／左摇杆、A/B、减号／加号对应方向、A/B、Select/Start。27.02 正常连接；同型号其他固件显示“版本未验证”，按 OK 才尝试，长按 OK 取消，60 秒无确认则断开。确认仅对本次连接有效，其他型号仍拒绝。主页“游戏管理”下方新增“手柄测试”，显示双摇杆、方向、按键、扳机值和 实时按下状态（松开后下一帧恢复原色）；长按机身 OK 返回，不断开手柄。仅测试收到的输入，不发送震动、宏、校准或运动传感器命令。见[手柄支持说明](docs/development/controller-test.zh_CN.md)。贡献者报告已实测配对及方向/A/B 游玩；本次 1.8 完整包已烧录，用户反馈实测无异常，物理重连、息屏唤醒和长期游玩仍待验收。此前打包的 1.7 镜像不含此改动。
 

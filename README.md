@@ -2,6 +2,10 @@
 
 # Game Boy for FoloToy AI Passport
 
+## Version 1.10 (2026-10-19)
+
+The software version is incremented from 1.9 to 1.10. This retains the same orientation/Android-mode functionality and fourteen games as the user-tested build, with new BIN/ELF identities. See [1.10 usage and update notes](docs/development/release/gameboy-1.10-form.md) and [current package](docs/development/release/gameboy-firmware.md). COM13 still runs the accepted 1.9 orientation build; 1.10 has not been flashed. The earlier delivery below is retained as history.
+
 ## FC feature sync (2026-10-19, accepted fourteen-game build)
 
 COM13 now runs this update with the original fourteen preinstalled games. The user reported that this iteration passed testing. The verified complete 8 MiB BIN and matching artifacts are archived locally; see [accepted delivery](docs/development/release/gameboy-orientation-delivery.md). This does not establish all-game/controller or endurance coverage. Earlier COM14 records below are historical.
@@ -69,7 +73,7 @@ On a **first installation only**, after reviewing the device and data impact, `i
 
 ## Controls and boundaries
 
-Settings displays the firmware version. The current version is **1.9**. `PROJECT_VER` in the root `CMakeLists.txt` remains the single source; the UI reads the compiled application descriptor. This does not publish a release or establish new device acceptance.
+Settings displays the firmware version. The current source/package version is **1.10**. `PROJECT_VER` in the root `CMakeLists.txt` remains the single source; the UI reads the compiled application descriptor. This does not publish a release or establish new device acceptance.
 
 IINE L1241 **firmware 27.02** is supported through its private BLE service ([PR #1](https://github.com/PhoenixZHC/folotoy-gameboy/pull/1)). Hold **Pairing + A for about 3 seconds**, then select **IINE GAMEPAD**. D-pad/left stick, A/B, and minus/plus map to direction, A/B, and Select/Start. Firmware 27.02 connects normally. Other firmware on the same VID/PID requires explicit OK confirmation after an unverified-version prompt; long-press OK cancels, and the prompt expires after 60 seconds. Consent applies only to that connection; other model identities remain rejected. The home menu now includes **Controller test** below **Game management**, showing both sticks, D-pad, buttons, trigger values, and live pressed states that return to normal on the next frame after release. Long-press the board OK button to return without disconnecting. It tests received input only, with no rumble, macro, calibration or motion-sensor commands. See [controller support](docs/development/controller-test.md). The contributor reported successful pairing and direction/A/B gameplay; the 1.8 full image has been flashed and the user reported no issues during testing. Physical reconnect, screen-off wake, and extended play remain unverified. Previously packaged 1.7 images do not contain this change.
 

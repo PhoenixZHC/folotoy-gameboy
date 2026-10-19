@@ -2,6 +2,8 @@
 
 # 游戏方向与安卓模式手柄
 
+版本补记：源码／交付包版本现为 1.10，见[1.10 说明](release/gameboy-1.10-form.zh_CN.md)及[当前固件](release/gameboy-firmware.zh_CN.md)。实现及十四游戏不变，下方 1.9 标记与验收描述实测前版，COM13 尚未更新至 1.10。
+
 2026-10-19，COM13 安装十四游戏完整包后，用户反馈本轮测试通过。完整本地归档及验收边界见[验收交付](release/gameboy-orientation-delivery.zh_CN.md)。用户未提供逐项手柄／固件或耐久测试清单。
 
 本次开发更新将本地 FC 提交 `424c52445b7a460dca6b6d834a5d91b43d89e779`

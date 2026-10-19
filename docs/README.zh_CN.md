@@ -1,5 +1,7 @@
 # FoloToy AI Passport
 
+当前源码／交付包版本：**1.10**，仅递增已测三方向／安卓模式构建的版本。见[1.10 使用说明](development/release/gameboy-1.10-form.zh_CN.md)及[固件身份](development/release/gameboy-firmware.zh_CN.md)。COM13 仍为已验收 1.9 方向版，下方旧版本及设备记录保留原日期。
+
 [English](README.md) | 简体中文
 
 FoloToy AI Passport 是一个开放式可穿戴 AI 硬件，本仓库是这款 AI 硬件的开发基线。它不只展示"板子能运行什么"，还把开发应用所需的**硬件事实、稳定接口、资源边界、参考实现和验收方法**放在同一仓库中。
@@ -22,7 +24,7 @@ GameBoy 1.8 十四游戏完整包已于 2026-10-12 烧录到 COM14，用户随�
 - 构建结果与真机结果分开记录，禁止把"编译通过"描述成"硬件验证通过"。
 
 
-当前版本：**1.9**。小米 RC001/FW2671 遥控器与菜单已通过用户确认的专项操作；[使用方法／更新表单](development/release/gameboy-1.9-form.zh_CN.md)、[固件身份](development/release/gameboy-firmware.zh_CN.md)和[验证边界](development/gameboy-validation.zh_CN.md)记录当前状态。旧日期实测结果保留历史意义。
+历史 1.9 验收：小米 RC001/FW2671 遥控器与菜单已通过用户确认的专项操作；[1.9 表单](development/release/gameboy-1.9-form.zh_CN.md)、[固件身份](development/release/gameboy-firmware.zh_CN.md)和[验证边界](development/gameboy-validation.zh_CN.md)保留各日期证据。
 
 ## 硬件能力契约
 

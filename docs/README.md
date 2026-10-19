@@ -1,5 +1,7 @@
 # FoloToy AI Passport
 
+Current source/package version: **1.10**, a version-only increment of the tested orientation/Android-mode build. See [1.10 usage](development/release/gameboy-1.10-form.md) and [firmware identities](development/release/gameboy-firmware.md). COM13 remains on the accepted 1.9 orientation build; the following older version/device entries retain their dates.
+
 English | [简体中文](README.zh_CN.md)
 
 FoloToy AI Passport is open wearable AI hardware. This repository is the development baseline for the device. It keeps the **hardware facts, stable interfaces, resource boundaries, reference implementations, and validation methods** needed to build applications in one place.
@@ -22,7 +24,7 @@ The [BLE input fixes and cross-project handoff](development/ble-input-fc-handoff
 - Build results and physical-device results are reported separately. A successful build must never be presented as successful hardware validation.
 
 
-Current version: **1.9**. Xiaomi RC001/FW2671 remote and menu behavior passed the user-confirmed checks; [usage/update form](development/release/gameboy-1.9-form.md), [firmware identity](development/release/gameboy-firmware.md) and [validation scope](development/gameboy-validation.md) describe the current state. Older dated device results remain historical.
+Historical 1.9 acceptance: Xiaomi RC001/FW2671 remote and menu behavior passed the user-confirmed checks; [1.9 form](development/release/gameboy-1.9-form.md), [firmware identity](development/release/gameboy-firmware.md) and [validation scope](development/gameboy-validation.md) retain the dated evidence.
 
 ## Hardware capability contract
 
