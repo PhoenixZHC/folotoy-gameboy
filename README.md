@@ -2,6 +2,8 @@
 
 # Game Boy for FoloToy AI Passport
 
+Game Boy emulator firmware for the FoloToy AI Passport (ESP32-C3), with BLE controller support, a Wi-Fi game manager, and save states. Current version: 1.10. No commercial ROMs are included.
+
 ## Version 1.10 (2026-10-19)
 
 The software version is incremented from 1.9 to 1.10. This retains the same orientation/Android-mode functionality and fourteen games as the user-tested build, with new BIN/ELF identities. See [1.10 usage and update notes](docs/development/release/gameboy-1.10-form.md) and [current package](docs/development/release/gameboy-firmware.md). COM13 still runs the accepted 1.9 orientation build; 1.10 has not been flashed. The earlier delivery below is retained as history.
